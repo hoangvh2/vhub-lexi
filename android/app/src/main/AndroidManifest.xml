@@ -6,6 +6,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- "Từ hay quên" reminders (asked for when the learner turns them on). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Reminders on time while the phone sleeps (Doze); Android 14+ asks the learner ("Báo thức và lời nhắc"). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- The reminder alarm is set again after a reboot. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- Text-to-speech engines are bound by the system when the app asks for one. -->
     <queries>
@@ -50,5 +54,17 @@
 
         <!-- Buttons on a "Từ hay quên" reminder (Đã nhớ / Chưa nhớ / Hoàn tác). -->
         <receiver android:name=".remind.RemindReceiver" android:exported="false" />
+        <!-- The reminder alarm itself (a PendingIntent of this app only). -->
+        <receiver android:name=".remind.RemindAlarmReceiver" android:exported="false" />
+        <!-- Reboot, update, clock or time zone change, exact alarms allowed: set the reminder alarm again. -->
+        <receiver android:name=".remind.RemindSystemReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>
