@@ -193,11 +193,13 @@ export function phraseBlocks(note: Note): Block[] {
 /**
  * The note as one card shows it. A fill-in-the-blank card asks a different meaning each review: the phrase at
  * `reps` mod (number of phrases) goes in front of the examples, so every part of the template (blank, hint, accepted
- * forms, read-aloud) follows it. Other templates, and notes without phrases, are shown as they are.
+ * forms, read-aloud) follows it. Recognize and recall cards turn `phrases` the same way (rotatePhrases). Other templates,
+ * and notes without phrases, are shown as they are.
  * Both platforms pick the same phrase because the choice depends only on the card's review count.
  */
 export function studyNote(note: Note, templateId: string, reps: number): Note {
   if (note.type === "pattern") return studyPattern(note, templateId, reps);
+  if (note.type === "vocab" && (templateId === "recognize" || templateId === "recall")) return rotatePhrases(note, reps);
   if (note.type !== "vocab" || templateId !== "cloze") return note;
   const ps = phrasesOf(note);
   if (!ps.length) return note;
@@ -206,6 +208,37 @@ export function studyNote(note: Note, templateId: string, reps: number): Note {
   const examplesVi = p.vi ? [p.vi, ...list(note.fields.examplesVi)] : [];
   return { ...note, fields: { ...note.fields, examples: [p.text, ...list(note.fields.examples)], examplesVi } };
 }
+
+/**
+ * The recognize and recall cards show one phrase as the setting of the word (contextLine) and take a different one each
+ * review: the usable phrase at `reps` mod (their number) moves to the front of `phrases`, the others keep their order.
+ * Lines that cannot be used stay after it, so the field keeps every line.
+ */
+function rotatePhrases(note: Note, reps: number): Note {
+  const word = str(note.fields.word);
+  const lines = list(note.fields.phrases);
+  const usable = lines.filter((l) => {
+    const p = parsePhrase(l);
+    return p !== null && findWord(p.text, word) !== null;
+  });
+  if (usable.length < 2) return note;
+  const pick = usable[((reps % usable.length) + usable.length) % usable.length];
+  const i = lines.indexOf(pick);
+  if (i <= 0) return note;
+  return { ...note, fields: { ...note.fields, phrases: [pick, ...lines.slice(0, i), ...lines.slice(i + 1)] } };
+}
+
+/**
+ * The phrase a recognize or recall card puts on its front: the first usable one (studyNote rotates them each review),
+ * when the layout shows examples. null = the card looks as it did before phrases existed.
+ */
+export function contextPhrase(note: Note, l: CardLayout): Phrase | null {
+  if (note.type !== "vocab" || !l.showExamples) return null;
+  return phrasesOf(note)[0] ?? null;
+}
+
+/** Prefix of the whole meaning line when a phrase's own meaning is shown first. */
+export const GENERAL_MEANING = "Nghĩa chung: ";
 
 /**
  * A grammar pattern asks a different sentence each review: the usable sentence at `reps` mod (their number) moves to the
@@ -261,13 +294,18 @@ const EN_LABEL = "Định nghĩa Anh-Anh";
  * The answer side, in the order that makes a word click fastest for a Vietnamese learner: the Vietnamese meaning,
  * then examples (word highlighted, with their translation), the memory tip, and the English definition folded away.
  */
-function detailBlocks(note: Note, l: CardLayout, opts: { skipExamples?: boolean; skipVi?: boolean; skipEn?: boolean } = {}): Block[] {
+function detailBlocks(
+  note: Note,
+  l: CardLayout,
+  opts: { skipExamples?: boolean; skipVi?: boolean; skipEn?: boolean; skipFirstPhrase?: boolean; generalVi?: boolean } = {},
+): Block[] {
   const out: Block[] = [];
   const vi = opts.skipVi ? "" : str(note.fields.vi);
   const en = opts.skipEn ? "" : str(note.fields.en);
-  if (l.showVi && vi) out.push({ k: "text", text: vi, tone: "strong" });
+  // After a phrase's own meaning, the whole meaning line is the general one: plain, labelled, under it.
+  if (l.showVi && vi) out.push(opts.generalVi ? { k: "text", text: GENERAL_MEANING + vi } : { k: "text", text: vi, tone: "strong" });
   // The short phrases, one per meaning, sit next to the meanings: they are what ties each meaning to a use.
-  if (l.showExamples) out.push(...phraseBlocks(note));
+  if (l.showExamples) out.push(...phraseBlocks(note).slice(opts.skipFirstPhrase ? 1 : 0));
   if (l.showExamples && !opts.skipExamples) list(note.fields.examples).forEach((e, i) => out.push(exampleBlock(note, e, i)));
   if (l.showMnemonic && str(note.fields.mnemonic)) out.push({ k: "memo", text: str(note.fields.mnemonic) });
   if (l.showEn && en) out.push((l.showVi && vi) || opts.skipVi ? { k: "fold", label: EN_LABEL, text: en } : { k: "text", text: en, tone: "strong" });
@@ -288,12 +326,29 @@ const recognize: TemplateDef = {
   description: "Thấy từ tiếng Anh, nhớ nghĩa.",
   mode: "flip",
   applies: (n) => !!str(n.fields.word) && !!meaningLine(n),
-  front: (n, l) => [
-    { k: "title", text: str(n.fields.word) },
-    ...(l.showIpa && str(n.fields.ipa) ? ([{ k: "ipa", text: str(n.fields.ipa) }] as Block[]) : []),
-    { k: "speak", text: str(n.fields.word) },
-  ],
-  back: (n, l) => [...(l.showPos && str(n.fields.pos) ? ([{ k: "badge", text: str(n.fields.pos) }] as Block[]) : []), ...detailBlocks(n, l)],
+  // One short phrase under the word gives it a setting without giving its meaning away (no translation on the front).
+  front: (n, l) => {
+    const out: Block[] = [{ k: "title", text: str(n.fields.word) }];
+    if (l.showIpa && str(n.fields.ipa)) out.push({ k: "ipa", text: str(n.fields.ipa) });
+    out.push({ k: "speak", text: str(n.fields.word) });
+    const p = contextPhrase(n, l);
+    if (p) {
+      const at = findWord(p.text, str(n.fields.word));
+      out.push({ k: "example", text: p.text, ...(at ? { at } : {}), phrase: true });
+    }
+    return out;
+  },
+  // The front (with its phrase) stays above the back: the back opens with what the word means in that phrase, then the
+  // general meaning and the other phrases.
+  back: (n, l) => {
+    const p = contextPhrase(n, l);
+    const own = p && p.vi && l.showVi ? p.vi : "";
+    const out: Block[] = [];
+    if (l.showPos && str(n.fields.pos)) out.push({ k: "badge", text: str(n.fields.pos) });
+    if (own) out.push({ k: "text", text: own, tone: "strong" });
+    out.push(...detailBlocks(n, l, { skipFirstPhrase: !!p, generalVi: !!own }));
+    return out;
+  },
   speak: { front: (n) => str(n.fields.word) },
 };
 
@@ -308,7 +363,13 @@ const recall: TemplateDef = {
     if (l.showPos && str(n.fields.pos)) out.push({ k: "badge", text: str(n.fields.pos) });
     const vi = str(n.fields.vi);
     const en = str(n.fields.en);
-    if (vi) out.push({ k: "text", text: vi, tone: "strong" });
+    // A phrase's own meaning points at one word far better than the whole meaning line, which synonyms share: it is
+    // the question, the whole line goes under it. The English phrase itself stays hidden, so the word is still recalled.
+    const own = contextPhrase(n, l)?.vi ?? "";
+    if (own) {
+      out.push({ k: "text", text: own, tone: "strong" });
+      if (vi) out.push({ k: "text", text: GENERAL_MEANING + vi, tone: "muted" });
+    } else if (vi) out.push({ k: "text", text: vi, tone: "strong" });
     else if (en) out.push({ k: "text", text: en, tone: "strong" });
     if (vi && en && l.showEn) out.push({ k: "fold", label: EN_LABEL, text: en });
     return out;

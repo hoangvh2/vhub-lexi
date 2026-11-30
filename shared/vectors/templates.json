@@ -3013,6 +3013,15 @@
       {
        "k": "speak",
        "text": "accommodate"
+      },
+      {
+       "k": "example",
+       "text": "accommodate 200 guests",
+       "at": [
+        0,
+        11
+       ],
+       "phrase": true
       }
      ],
      "back": [
@@ -3022,18 +3031,12 @@
       },
       {
        "k": "text",
-       "text": "(chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện",
+       "text": "chứa được 200 khách",
        "tone": "strong"
       },
       {
-       "k": "example",
-       "text": "accommodate 200 guests",
-       "at": [
-        0,
-        11
-       ],
-       "vi": "chứa được 200 khách",
-       "phrase": true
+       "k": "text",
+       "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện"
       },
       {
        "k": "example",
@@ -3079,8 +3082,13 @@
       },
       {
        "k": "text",
-       "text": "(chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện",
+       "text": "chứa được 200 khách",
        "tone": "strong"
+      },
+      {
+       "k": "text",
+       "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện",
+       "tone": "muted"
       }
      ],
      "back": [
@@ -3517,6 +3525,15 @@
       {
        "k": "speak",
        "text": "charge"
+      },
+      {
+       "k": "example",
+       "text": "a delivery charge",
+       "at": [
+        11,
+        17
+       ],
+       "phrase": true
       }
      ],
      "back": [
@@ -3528,15 +3545,6 @@
        "k": "text",
        "text": "phí",
        "tone": "strong"
-      },
-      {
-       "k": "example",
-       "text": "a delivery charge",
-       "at": [
-        11,
-        17
-       ],
-       "phrase": true
       },
       {
        "k": "example",
@@ -3958,6 +3966,15 @@
       {
        "k": "speak",
        "text": "lend"
+      },
+      {
+       "k": "example",
+       "text": "lend me a pen",
+       "at": [
+        0,
+        4
+       ],
+       "phrase": true
       }
      ],
      "back": [
@@ -3967,18 +3984,12 @@
       },
       {
        "k": "text",
-       "text": "cho vay",
+       "text": "cho tôi mượn cây bút",
        "tone": "strong"
       },
       {
-       "k": "example",
-       "text": "lend me a pen",
-       "at": [
-        0,
-        4
-       ],
-       "vi": "cho tôi mượn cây bút",
-       "phrase": true
+       "k": "text",
+       "text": "Nghĩa chung: cho vay"
       }
      ],
      "expected": null,
@@ -3995,8 +4006,13 @@
       },
       {
        "k": "text",
-       "text": "cho vay",
+       "text": "cho tôi mượn cây bút",
        "tone": "strong"
+      },
+      {
+       "k": "text",
+       "text": "Nghĩa chung: cho vay",
+       "tone": "muted"
       }
      ],
      "back": [
@@ -8238,6 +8254,5780 @@
     "lend"
    ],
    "speakBack": "lend me a pen"
+  }
+ ],
+ "turnNotes": [
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "resilient",
+    "ipa": "rɪˈzɪljənt",
+    "pos": "adjective",
+    "vi": "kiên cường",
+    "en": "able to recover quickly",
+    "examples": [
+     "Children are often more resilient than adults.",
+     "The team stayed resilient."
+    ],
+    "mnemonic": "re-silient: springs back"
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "resilient",
+    "ipa": "rɪˈzɪljənt",
+    "pos": "adjective",
+    "vi": "kiên cường",
+    "en": "able to recover quickly",
+    "examples": [],
+    "mnemonic": ""
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "run",
+    "ipa": "rɪˈzɪljənt",
+    "pos": "verb",
+    "vi": "",
+    "en": "able to recover quickly",
+    "examples": [
+     "She is running fast."
+    ],
+    "mnemonic": "re-silient: springs back"
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "look after",
+    "ipa": "rɪˈzɪljənt",
+    "pos": "",
+    "vi": "",
+    "en": "",
+    "examples": [
+     "Please look after the kids."
+    ],
+    "mnemonic": "re-silient: springs back"
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "resilient",
+    "ipa": "rɪˈzɪljənt",
+    "pos": "adjective",
+    "vi": "",
+    "en": "",
+    "examples": [],
+    "mnemonic": "re-silient: springs back"
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "resilient",
+    "ipa": "rɪˈzɪljənt",
+    "pos": "adjective",
+    "vi": "kiên cường",
+    "en": "able to recover quickly",
+    "examples": [
+     "Kids are tough.",
+     "Children are often more resilient than adults."
+    ],
+    "mnemonic": "re-silient: springs back",
+    "examplesVi": [
+     "Trẻ em thường kiên cường hơn người lớn."
+    ]
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "run",
+    "ipa": "rɪˈzɪljənt",
+    "pos": "verb",
+    "vi": "chạy",
+    "en": "",
+    "examples": [
+     "She is running fast.",
+     "They run every morning."
+    ],
+    "mnemonic": "",
+    "examplesVi": [
+     "Cô ấy chạy nhanh.",
+     "Họ chạy mỗi sáng."
+    ]
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "resilient",
+    "ipa": "rɪˈzɪljənt",
+    "pos": "adjective",
+    "vi": "",
+    "en": "able to recover quickly",
+    "examples": [
+     "Children are often more resilient than adults.",
+     "The team stayed resilient."
+    ],
+    "mnemonic": "re-silient: springs back",
+    "examplesVi": [
+     "Nhóm vẫn kiên cường."
+    ]
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "sail",
+    "ipa": "",
+    "pos": "verb",
+    "vi": "đi thuyền",
+    "en": "",
+    "examples": [
+     "We sailed the Atlantic"
+    ],
+    "mnemonic": ""
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "accommodate",
+    "ipa": "",
+    "pos": "verb",
+    "vi": "(chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện",
+    "en": "",
+    "examples": [
+     "The hotel can accommodate a large group of tourists."
+    ],
+    "mnemonic": "",
+    "phrases": [
+     "accommodate 200 guests | chứa được 200 khách",
+     "accommodate a request | đáp ứng một yêu cầu",
+     "She accommodates new staff | tạo điều kiện cho nhân viên mới"
+    ],
+    "examplesVi": [
+     "Khách sạn có thể chứa một đoàn du khách lớn."
+    ]
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "charge",
+    "ipa": "",
+    "pos": "noun",
+    "vi": "phí",
+    "en": "",
+    "examples": [
+     "There is no charge for delivery."
+    ],
+    "mnemonic": "",
+    "phrases": [
+     "a delivery charge",
+     "welcome to our shop | chào mừng",
+     "in charge of sales | phụ trách bán hàng"
+    ],
+    "examplesVi": []
+   }
+  },
+  {
+   "id": "n1",
+   "type": "vocab",
+   "deckId": "d1",
+   "createdAt": 1768465800000,
+   "updatedAt": 1768465800000,
+   "fields": {
+    "word": "lend",
+    "ipa": "",
+    "pos": "verb",
+    "vi": "cho vay",
+    "en": "",
+    "examples": [],
+    "mnemonic": "",
+    "phrases": [
+     "lend me a pen | cho tôi mượn cây bút"
+    ]
+   }
+  }
+ ],
+ "turns": [
+  {
+   "noteIndex": 0,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 0,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 0,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 0,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 0,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 0,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 0,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 0,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 0,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 0,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 1,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 2,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    }
+   ],
+   "back": [
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    }
+   ],
+   "back": [
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    }
+   ],
+   "back": [
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    }
+   ],
+   "back": [
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    }
+   ],
+   "back": [
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [],
+   "front": [],
+   "back": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    },
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [],
+   "front": [],
+   "back": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    },
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [],
+   "front": [],
+   "back": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    },
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [],
+   "front": [],
+   "back": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    },
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 3,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [],
+   "front": [],
+   "back": [
+    {
+     "k": "title",
+     "text": "look after"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "look after"
+    },
+    {
+     "k": "example",
+     "text": "Please look after the kids.",
+     "at": [
+      7,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 4,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 5,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "kiên cường",
+     "tone": "strong"
+    },
+    {
+     "k": "fold",
+     "label": "Định nghĩa Anh-Anh",
+     "text": "able to recover quickly"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Kids are tough.",
+     "vi": "Trẻ em thường kiên cường hơn người lớn."
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 6,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chạy",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "run"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "run"
+    },
+    {
+     "k": "example",
+     "text": "She is running fast.",
+     "at": [
+      7,
+      14
+     ],
+     "vi": "Cô ấy chạy nhanh."
+    },
+    {
+     "k": "example",
+     "text": "They run every morning.",
+     "at": [
+      5,
+      8
+     ],
+     "vi": "Họ chạy mỗi sáng."
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "k": "memo",
+     "text": "re-silient: springs back"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 7,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "adjective"
+    },
+    {
+     "k": "text",
+     "text": "able to recover quickly",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "resilient"
+    },
+    {
+     "k": "ipa",
+     "text": "rɪˈzɪljənt"
+    },
+    {
+     "k": "speak",
+     "text": "resilient"
+    },
+    {
+     "k": "example",
+     "text": "Children are often more resilient than adults.",
+     "at": [
+      24,
+      33
+     ],
+     "vi": "Nhóm vẫn kiên cường."
+    },
+    {
+     "k": "example",
+     "text": "The team stayed resilient.",
+     "at": [
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 8,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đi thuyền",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "sail"
+    },
+    {
+     "k": "speak",
+     "text": "sail"
+    },
+    {
+     "k": "example",
+     "text": "We sailed the Atlantic",
+     "at": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [
+    "accommodate 200 guests | chứa được 200 khách",
+    "accommodate a request | đáp ứng một yêu cầu",
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chứa được 200 khách",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện"
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "đáp ứng một yêu cầu",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "vi": "tạo điều kiện cho nhân viên mới",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [
+    "accommodate a request | đáp ứng một yêu cầu",
+    "accommodate 200 guests | chứa được 200 khách",
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đáp ứng một yêu cầu",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện"
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "chứa được 200 khách",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "vi": "tạo điều kiện cho nhân viên mới",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới",
+    "accommodate 200 guests | chứa được 200 khách",
+    "accommodate a request | đáp ứng một yêu cầu"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "tạo điều kiện cho nhân viên mới",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện"
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "chứa được 200 khách",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "đáp ứng một yêu cầu",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [
+    "accommodate 200 guests | chứa được 200 khách",
+    "accommodate a request | đáp ứng một yêu cầu",
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chứa được 200 khách",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện"
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "đáp ứng một yêu cầu",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "vi": "tạo điều kiện cho nhân viên mới",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [
+    "accommodate a request | đáp ứng một yêu cầu",
+    "accommodate 200 guests | chứa được 200 khách",
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đáp ứng một yêu cầu",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện"
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "chứa được 200 khách",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "vi": "tạo điều kiện cho nhân viên mới",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [
+    "accommodate 200 guests | chứa được 200 khách",
+    "accommodate a request | đáp ứng một yêu cầu",
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chứa được 200 khách",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "chứa được 200 khách",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "đáp ứng một yêu cầu",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "vi": "tạo điều kiện cho nhân viên mới",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [
+    "accommodate a request | đáp ứng một yêu cầu",
+    "accommodate 200 guests | chứa được 200 khách",
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đáp ứng một yêu cầu",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "đáp ứng một yêu cầu",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "chứa được 200 khách",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "vi": "tạo điều kiện cho nhân viên mới",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới",
+    "accommodate 200 guests | chứa được 200 khách",
+    "accommodate a request | đáp ứng một yêu cầu"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "tạo điều kiện cho nhân viên mới",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "vi": "tạo điều kiện cho nhân viên mới",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "chứa được 200 khách",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "đáp ứng một yêu cầu",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [
+    "accommodate 200 guests | chứa được 200 khách",
+    "accommodate a request | đáp ứng một yêu cầu",
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "chứa được 200 khách",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "chứa được 200 khách",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "đáp ứng một yêu cầu",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "vi": "tạo điều kiện cho nhân viên mới",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 9,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [
+    "accommodate a request | đáp ứng một yêu cầu",
+    "accommodate 200 guests | chứa được 200 khách",
+    "She accommodates new staff | tạo điều kiện cho nhân viên mới"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "đáp ứng một yêu cầu",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "accommodate"
+    },
+    {
+     "k": "speak",
+     "text": "accommodate"
+    },
+    {
+     "k": "example",
+     "text": "accommodate a request",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "đáp ứng một yêu cầu",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "accommodate 200 guests",
+     "at": [
+      0,
+      11
+     ],
+     "vi": "chứa được 200 khách",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "She accommodates new staff",
+     "at": [
+      4,
+      16
+     ],
+     "vi": "tạo điều kiện cho nhân viên mới",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "The hotel can accommodate a large group of tourists.",
+     "at": [
+      14,
+      25
+     ],
+     "vi": "Khách sạn có thể chứa một đoàn du khách lớn."
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [
+    "a delivery charge",
+    "welcome to our shop | chào mừng",
+    "in charge of sales | phụ trách bán hàng"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phí",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "vi": "phụ trách bán hàng",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [
+    "in charge of sales | phụ trách bán hàng",
+    "a delivery charge",
+    "welcome to our shop | chào mừng"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phụ trách bán hàng",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: phí"
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [
+    "a delivery charge",
+    "welcome to our shop | chào mừng",
+    "in charge of sales | phụ trách bán hàng"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phí",
+     "tone": "strong"
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "vi": "phụ trách bán hàng",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [
+    "in charge of sales | phụ trách bán hàng",
+    "a delivery charge",
+    "welcome to our shop | chào mừng"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phụ trách bán hàng",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: phí"
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [
+    "in charge of sales | phụ trách bán hàng",
+    "a delivery charge",
+    "welcome to our shop | chào mừng"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phụ trách bán hàng",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: phí"
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [
+    "a delivery charge",
+    "welcome to our shop | chào mừng",
+    "in charge of sales | phụ trách bán hàng"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phí",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "vi": "phụ trách bán hàng",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [
+    "in charge of sales | phụ trách bán hàng",
+    "a delivery charge",
+    "welcome to our shop | chào mừng"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phụ trách bán hàng",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: phí",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "vi": "phụ trách bán hàng",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [
+    "a delivery charge",
+    "welcome to our shop | chào mừng",
+    "in charge of sales | phụ trách bán hàng"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phí",
+     "tone": "strong"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "vi": "phụ trách bán hàng",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [
+    "in charge of sales | phụ trách bán hàng",
+    "a delivery charge",
+    "welcome to our shop | chào mừng"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phụ trách bán hàng",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: phí",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "vi": "phụ trách bán hàng",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 10,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [
+    "in charge of sales | phụ trách bán hàng",
+    "a delivery charge",
+    "welcome to our shop | chào mừng"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "noun"
+    },
+    {
+     "k": "text",
+     "text": "phụ trách bán hàng",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: phí",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "charge"
+    },
+    {
+     "k": "speak",
+     "text": "charge"
+    },
+    {
+     "k": "example",
+     "text": "in charge of sales",
+     "at": [
+      3,
+      9
+     ],
+     "vi": "phụ trách bán hàng",
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "a delivery charge",
+     "at": [
+      11,
+      17
+     ],
+     "phrase": true
+    },
+    {
+     "k": "example",
+     "text": "There is no charge for delivery.",
+     "at": [
+      12,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recognize",
+   "reps": 0,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay"
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recognize",
+   "reps": 1,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay"
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recognize",
+   "reps": 2,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay"
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recognize",
+   "reps": 3,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay"
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recognize",
+   "reps": 7,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "phrase": true
+    }
+   ],
+   "back": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay"
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recall",
+   "reps": 0,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "vi": "cho tôi mượn cây bút",
+     "phrase": true
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recall",
+   "reps": 1,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "vi": "cho tôi mượn cây bút",
+     "phrase": true
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recall",
+   "reps": 2,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "vi": "cho tôi mượn cây bút",
+     "phrase": true
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recall",
+   "reps": 3,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "vi": "cho tôi mượn cây bút",
+     "phrase": true
+    }
+   ]
+  },
+  {
+   "noteIndex": 11,
+   "templateId": "recall",
+   "reps": 7,
+   "phrases": [
+    "lend me a pen | cho tôi mượn cây bút"
+   ],
+   "front": [
+    {
+     "k": "badge",
+     "text": "verb"
+    },
+    {
+     "k": "text",
+     "text": "cho tôi mượn cây bút",
+     "tone": "strong"
+    },
+    {
+     "k": "text",
+     "text": "Nghĩa chung: cho vay",
+     "tone": "muted"
+    }
+   ],
+   "back": [
+    {
+     "k": "title",
+     "text": "lend"
+    },
+    {
+     "k": "speak",
+     "text": "lend"
+    },
+    {
+     "k": "example",
+     "text": "lend me a pen",
+     "at": [
+      0,
+      4
+     ],
+     "vi": "cho tôi mượn cây bút",
+     "phrase": true
+    }
+   ]
   }
  ],
  "clozes": [

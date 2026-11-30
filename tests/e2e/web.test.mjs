@@ -311,6 +311,61 @@ describe("core flow (local-only mode)", () => {
     await ctx.close();
   });
 
+  it("recognize and recall cards show one short phrase per review: recognize hides its meaning, recall asks the phrase's own meaning", async () => {
+    const { ctx, page, errors } = await open(browser, base);
+    await page.goto(`${base}/#/settings`);
+    await page.waitForSelector('[data-testid=tpl-recall]');
+    await page.check('[data-testid=tpl-recall]');
+    const T = Date.now() - 60_000;
+    const D = 86_400_000;
+    const phrases = ["years of dedication | nhiều năm cống hiến", "dedication to customers | sự tận tâm với khách hàng", "show great dedication | thể hiện sự tận tụy lớn"];
+    const vocab = (id, word, vi, extra = {}) => ({ id, type: "vocab", deckId: "d1", createdAt: T, updatedAt: T, fields: { word, vi, pos: "noun", ...extra } });
+    // Two words, so the recall card is not buried behind its recognize sibling; both are reviews due now.
+    const card = (noteId, template, reps) => ({ id: `${noteId}.${template}`, noteId, deckId: "d1", template, state: 2, due: T, stability: 5, difficulty: 5, scheduledDays: 5, learningSteps: 0, reps, lapses: 0, lastReview: T - 5 * D, createdAt: T, updatedAt: T });
+    const file = join(tmpdir(), `lexi-context-${process.pid}.json`);
+    writeFileSync(file, JSON.stringify({
+      app: "vhub-lexi", version: 1, exportedAt: T, decks: [{ id: "d1", name: "TOEIC", createdAt: T, updatedAt: T }],
+      notes: [vocab("n1", "dedication", "sự cống hiến, sự tận tụy", { phrases }), vocab("n2", "devotion", "sự cống hiến, sự tận tụy", { phrases: phrases.map((l) => l.replace(/dedication/g, "devotion")) })],
+      cards: [card("n1", "recognize", 1), card("n2", "recall", 2)],
+    }));
+    await page.setInputFiles('[data-testid=import-file]', file);
+    await page.click('[data-testid=confirm-ok]');
+    await page.goto(`${base}/#/study`);
+    const seen = new Set();
+    for (let i = 0; i < 2; i++) {
+      const el = await page.waitForSelector('[data-testid=study-card]');
+      const tpl = await el.getAttribute('data-template');
+      seen.add(tpl);
+      const front = await page.textContent('[data-testid=study-card]');
+      if (tpl === "recognize") {
+        // reps 1 -> the second phrase, the word highlighted, its meaning hidden until the card is turned.
+        assert.match(front, /dedication to customers/);
+        assert.doesNotMatch(front, /years of|show great|tận tâm|cống hiến/);
+        await page.click('[data-testid=study-card]');
+        await page.waitForSelector('[data-testid=rate-3]');
+        const back = await page.textContent('[data-testid=study-card]');
+        assert.ok(back.indexOf("sự tận tâm với khách hàng") < back.indexOf("Nghĩa chung: sự cống hiến"), back);
+        assert.match(back, /years of dedication/);
+        assert.match(back, /show great dedication/);
+      } else {
+        // reps 2 -> the third phrase's meaning is the question; the English phrase stays hidden.
+        assert.equal(tpl, "recall");
+        assert.match(front, /thể hiện sự tận tụy lớn/);
+        assert.match(front, /Nghĩa chung: sự cống hiến, sự tận tụy/);
+        assert.doesNotMatch(front, /show great|devotion/);
+        await page.fill('[data-testid=type-input]', "devotion");
+        await page.click('[data-testid=type-check]');
+        await page.waitForSelector('[data-testid=verdict]');
+      }
+      assert.equal(await noOverflow(page), true);
+      await page.click('[data-testid=rate-3]');
+      await page.waitForSelector(`[data-testid=study-card][data-template=${tpl}]`, { state: "detached" }).catch(() => {});
+    }
+    assert.deepEqual([...seen].sort(), ["recall", "recognize"]);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+
   it("listening card plays the sentence, takes the typed word, then shows the example highlighted and translated", async () => {
     const { ctx, page, errors } = await open(browser, base);
     // Count what the page asks the browser to read aloud (headless Chromium has no voices).

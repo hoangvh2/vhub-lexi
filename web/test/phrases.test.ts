@@ -60,15 +60,15 @@ describe("the fill-in-the-blank card asks one meaning at a time", () => {
     expect(ex[0].at).toEqual([0, 11]);
   });
   it("the recognize and recall answers show the phrases too, before the full examples", () => {
-    for (const id of ["recognize", "recall"]) {
-      const back = template("vocab", id)!.back(acc, L);
-      const kinds = back.filter((b) => b.k === "example").map((b) => (b as { phrase?: true }).phrase === true);
-      expect(kinds, id).toEqual([true, true, true, false]);
-    }
+    // Recognize already shows its phrase on the front (which stays above the answer), so the answer lists the others.
+    const kinds = (id: string) => template("vocab", id)!.back(acc, L).filter((b) => b.k === "example").map((b) => (b as { phrase?: true }).phrase === true);
+    expect(kinds("recognize")).toEqual([true, true, false]);
+    expect(kinds("recall")).toEqual([true, true, true, false]);
   });
   it("other templates and notes without phrases are shown as they are", () => {
     expect(studyNote(acc, "listen", 1)).toBe(acc);
-    expect(studyNote(acc, "recall", 1)).toBe(acc);
+    expect(studyNote(acc, "recall", 0)).toBe(acc);
+    expect(studyNote(note({ word: "lend", phrases: ["lend me a pen | cho mượn"] }), "recognize", 3).fields.phrases).toEqual(["lend me a pen | cho mượn"]);
     const plain = note({ word: "accommodate", examples: ["We accommodate guests."] });
     expect(studyNote(plain, "cloze", 4)).toBe(plain);
     expect(studyNote({ ...acc, type: "grammar" }, "cloze", 1).fields).toBe(acc.fields);
@@ -83,6 +83,60 @@ describe("the fill-in-the-blank card asks one meaning at a time", () => {
   it("the stored note is not changed", () => {
     studyNote(acc, "cloze", 1);
     expect(acc.fields.examples).toEqual(["The hotel can accommodate a large group of tourists."]);
+  });
+});
+
+describe("recognize and recall cards show one phrase, a different one each review", () => {
+  const recognize = template("vocab", "recognize")!;
+  const recall = template("vocab", "recall")!;
+  const ex = (bs: Block[]) => bs.filter((b): b is Extract<Block, { k: "example" }> => b.k === "example");
+
+  it("recognize: the word, then one phrase with the word highlighted and no translation", () => {
+    const f = recognize.front(studyNote(acc, "recognize", 1), L);
+    expect(f[0]).toEqual({ k: "title", text: "accommodate" });
+    expect(ex(f)).toEqual([{ k: "example", text: "accommodate a request", at: [0, 11], phrase: true }]);
+    expect(f.some((b) => b.k === "text")).toBe(false);
+  });
+  it("turns by review count and wraps around", () => {
+    const phraseAt = (reps: number) => ex(recognize.front(studyNote(acc, "recognize", reps), L))[0].text;
+    expect([0, 1, 2, 3].map(phraseAt)).toEqual(["accommodate 200 guests", "accommodate a request", "She accommodates new staff", "accommodate 200 guests"]);
+  });
+  it("recognize answer: that phrase's meaning first, then the general meaning, then the other phrases", () => {
+    const b = recognize.back(studyNote(acc, "recognize", 1), L);
+    expect(b.slice(0, 3)).toEqual([
+      { k: "badge", text: "verb" },
+      { k: "text", text: "đáp ứng một yêu cầu", tone: "strong" },
+      { k: "text", text: "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện" },
+    ]);
+    expect(ex(b).filter((e) => e.phrase).map((e) => e.text)).toEqual(["accommodate 200 guests", "She accommodates new staff"]);
+  });
+  it("recall: asks the phrase's own meaning, the general meaning muted under it, never the English phrase", () => {
+    const f = recall.front(studyNote(acc, "recall", 2), L);
+    expect(f).toContainEqual({ k: "text", text: "tạo điều kiện cho nhân viên mới", tone: "strong" });
+    expect(f).toContainEqual({ k: "text", text: "Nghĩa chung: (chứa) chứa được; (dịch vụ) đáp ứng; (công việc) tạo điều kiện", tone: "muted" });
+    expect(JSON.stringify(f)).not.toContain("accommodate");
+    expect(ex(recall.back(studyNote(acc, "recall", 2), L))[0].text).toBe("She accommodates new staff");
+  });
+  it("a phrase without a meaning: recall asks the whole meaning as before; recognize still shows the phrase", () => {
+    const n = note({ word: "charge", pos: "noun", vi: "phí", phrases: ["a delivery charge", "in charge of sales"] });
+    expect(recall.front(studyNote(n, "recall", 0), L)).toEqual([{ k: "badge", text: "noun" }, { k: "text", text: "phí", tone: "strong" }]);
+    expect(ex(recognize.front(n, L))[0].text).toBe("a delivery charge");
+    expect(recognize.back(n, L)[1]).toEqual({ k: "text", text: "phí", tone: "strong" });
+  });
+  it("with examples hidden in Settings, both cards look as they did before phrases", () => {
+    const off = { ...L, showExamples: false };
+    expect(ex(recognize.front(acc, off))).toEqual([]);
+    expect(recall.front(acc, off)).toContainEqual({ k: "text", text: acc.fields.vi, tone: "strong" });
+  });
+  it("words without phrases are unchanged", () => {
+    const plain = note({ word: "dedication", vi: "sự cống hiến", examples: ["Her dedication paid off."] });
+    expect(recognize.front(studyNote(plain, "recognize", 5), L).map((b) => b.k)).toEqual(["title", "speak"]);
+    expect(recall.front(studyNote(plain, "recall", 5), L)).toEqual([{ k: "text", text: "sự cống hiến", tone: "strong" }]);
+  });
+  it("keeps every stored line, unusable ones after the chosen phrase, and never changes the stored note", () => {
+    const n = note({ word: "charge", vi: "phí", phrases: ["a delivery charge", "welcome to our shop | chào", "in charge of sales | phụ trách"] });
+    expect(studyNote(n, "recall", 1).fields.phrases).toEqual(["in charge of sales | phụ trách", "a delivery charge", "welcome to our shop | chào"]);
+    expect(n.fields.phrases).toEqual(["a delivery charge", "welcome to our shop | chào", "in charge of sales | phụ trách"]);
   });
 });
 

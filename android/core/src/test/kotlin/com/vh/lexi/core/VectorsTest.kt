@@ -99,6 +99,25 @@ class TemplateVectorsTest {
     }
 
     @Test
+    fun `recognize and recall cards show one phrase per review like the web app`() {
+        val root = JSONObject(vectors("templates.json"))
+        val layout = layoutFromJson(root.getJSONArray("layouts").getJSONObject(0))
+        val notes = root.getJSONArray("turnNotes").objects().map { noteFromJson(it) }
+        val cases = root.getJSONArray("turns").objects()
+        assertTrue(cases.size >= 10, "the vectors cover recognize and recall turns")
+        for ((n, c) in cases.withIndex()) {
+            val note = notes[c.getInt("noteIndex")]
+            val tid = c.getString("templateId")
+            val where = "turn case $n (${note.fields["word"].str()}, $tid, reps ${c.getInt("reps")})"
+            val v = studyNote(note, tid, c.getInt("reps"))
+            val t = template("vocab", tid)!!
+            assertEquals(c.getJSONArray("phrases").strings(), v.fields["phrases"].items(), "$where phrases")
+            assertEquals(JSONArray(c.getJSONArray("front").objects().map { it.canon() }).toString(), JSONArray(t.front(v, layout).map { it.toJson().canon() }).toString(), "$where front")
+            assertEquals(JSONArray(c.getJSONArray("back").objects().map { it.canon() }).toString(), JSONArray(t.back(v, layout).map { it.toJson().canon() }).toString(), "$where back")
+        }
+    }
+
+    @Test
     fun `grammar fill cards and result notes match the web app`() {
         val root = JSONObject(vectors("templates.json"))
         val layout = layoutFromJson(root.getJSONArray("layouts").getJSONObject(0))
