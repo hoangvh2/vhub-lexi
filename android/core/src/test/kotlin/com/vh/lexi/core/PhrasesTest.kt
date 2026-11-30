@@ -57,10 +57,10 @@ class PhrasesTest {
 
     @Test
     fun `answer sides list the phrases before the full examples, rotation leaves them alone`() {
-        for (id in listOf("recognize", "recall")) {
-            val kinds = template("vocab", id)!!.back(acc, layout).filterIsInstance<Block.Example>().map { it.phrase }
-            assertEquals(listOf(true, true, true, false), kinds, id)
-        }
+        // Recognize already shows its phrase on the front (which stays above the answer), so the answer lists the others.
+        fun kinds(id: String) = template("vocab", id)!!.back(acc, layout).filterIsInstance<Block.Example>().map { it.phrase }
+        assertEquals(listOf(true, true, false), kinds("recognize"))
+        assertEquals(listOf(true, true, true, false), kinds("recall"))
         val blocks = phraseBlocks(acc) + listOf(Block.Example("S1"), Block.Example("S2"), Block.Memo("m"))
         val out = rotateExamples(blocks, 1).map { if (it is Block.Example) it.text else "m" }
         assertEquals(listOf("accommodate 200 guests", "accommodate a request", "She accommodates new staff", "S2", "S1", "m"), out)
