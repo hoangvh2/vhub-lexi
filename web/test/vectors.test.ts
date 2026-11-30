@@ -126,6 +126,16 @@ function templateVectors() {
       };
     }),
   );
+  // Recognize and recall cards show one phrase per review (studyNote rotates `phrases`): the stored lines in shown order, both sides.
+  const turns = notes.flatMap((n, noteIndex) =>
+    ["recognize", "recall"].flatMap((tid) =>
+      [0, 1, 2, 3, 7].map((reps) => {
+        const v = studyNote(n, tid, reps);
+        const t = template("vocab", tid)!;
+        return { noteIndex, templateId: tid, reps, phrases: v.fields.phrases ?? [], front: t.front(v, layouts[0]), back: t.back(v, layouts[0]) };
+      }),
+    ),
+  );
   const clozes = [
     ["She is running fast.", "run"], ["They studied hard.", "study"], ["Please look after the kids.", "look after"], ["Nothing here.", "resilient"],
     ["Children are often more resilient than adults.", "resilient"], ["He put it away, putting it back later.", "put"], ["Cats are cute.", "cat"], ["The bigger one.", "big"],
@@ -156,7 +166,7 @@ function templateVectors() {
   });
   const testNote: Note = { id: "t1", type: "test", deckId: "d1", createdAt: T0, updatedAt: T0, fields: { name: "Test 1", p5: "20/30" } };
   const noCards = { type: testNote.type, wanted: wantedTemplates(testNote, undefined) };
-  return { layouts, cases, study, clozes, typed, grammar, noCards };
+  return { layouts, cases, study, turnNotes: notes, turns, clozes, typed, grammar, noCards };
 }
 
 function confusableVectors() {

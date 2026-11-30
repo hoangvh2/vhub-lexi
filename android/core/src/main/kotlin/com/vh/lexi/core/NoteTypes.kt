@@ -173,11 +173,12 @@ fun phraseBlocks(note: Note): List<Block> {
 /**
  * The note as one card shows it (port of shared/notetypes.ts `studyNote`). A fill-in-the-blank card asks a different
  * meaning each review: the phrase at [reps] mod (number of phrases) goes in front of the examples, so every part of the
- * template (blank, hint, accepted forms, read-aloud) follows it. Other templates, and notes without phrases, are
- * shown as they are.
+ * template (blank, hint, accepted forms, read-aloud) follows it. Recognize and recall cards turn `phrases` the same
+ * way ([rotatePhrases]). Other templates, and notes without phrases, are shown as they are.
  */
 fun studyNote(note: Note, templateId: String, reps: Int): Note {
     if (note.type == "pattern") return studyPattern(note, templateId, reps)
+    if (note.type == "vocab" && (templateId == "recognize" || templateId == "recall")) return rotatePhrases(note, reps)
     if (note.type != "vocab" || templateId != "cloze") return note
     val ps = phrasesOf(note)
     if (ps.isEmpty()) return note
@@ -186,6 +187,32 @@ fun studyNote(note: Note, templateId: String, reps: Int): Note {
     val examplesVi = if (p.vi.isNotEmpty()) listOf(p.vi) + note.fields["examplesVi"].items() else emptyList()
     return note.copy(fields = note.fields + mapOf("examples" to FieldValue.Items(listOf(p.text) + note.fields["examples"].items()), "examplesVi" to FieldValue.Items(examplesVi)))
 }
+
+/**
+ * The recognize and recall cards show one phrase as the setting of the word ([contextPhrase]) and take a different one
+ * each review: the usable phrase at [reps] mod (their number) moves to the front of `phrases`, the others keep their
+ * order. Lines that cannot be used stay after it, so the field keeps every line.
+ */
+private fun rotatePhrases(note: Note, reps: Int): Note {
+    val word = note.fields["word"].str()
+    val lines = note.fields["phrases"].items()
+    val usable = lines.filter { l -> parsePhrase(l)?.let { findWord(it.text, word) != null } == true }
+    if (usable.size < 2) return note
+    val pick = usable[((reps % usable.size) + usable.size) % usable.size]
+    val i = lines.indexOf(pick)
+    if (i <= 0) return note
+    return note.copy(fields = note.fields + ("phrases" to FieldValue.Items(listOf(pick) + lines.subList(0, i) + lines.subList(i + 1, lines.size))))
+}
+
+/**
+ * The phrase a recognize or recall card puts on its front: the first usable one ([studyNote] rotates them each review),
+ * when the layout shows examples. null = the card looks as it did before phrases existed.
+ */
+fun contextPhrase(note: Note, l: CardLayout): Phrase? =
+    if (note.type != "vocab" || !l.showExamples) null else phrasesOf(note).firstOrNull()
+
+/** Prefix of the whole meaning line when a phrase's own meaning is shown first. */
+const val GENERAL_MEANING = "Nghĩa chung: "
 
 // ------------------------------------------------------------------ vocab
 
@@ -214,12 +241,21 @@ private const val EN_LABEL = "Định nghĩa Anh-Anh"
  * The answer side, in the order that makes a word click fastest for a Vietnamese learner: the Vietnamese meaning,
  * then examples (word highlighted, with their translation), the memory tip, and the English definition folded away.
  */
-private fun detailBlocks(n: Note, l: CardLayout, skipExamples: Boolean = false, skipVi: Boolean = false, skipEn: Boolean = false): List<Block> = buildList {
+private fun detailBlocks(
+    n: Note,
+    l: CardLayout,
+    skipExamples: Boolean = false,
+    skipVi: Boolean = false,
+    skipEn: Boolean = false,
+    skipFirstPhrase: Boolean = false,
+    generalVi: Boolean = false,
+): List<Block> = buildList {
     val vi = if (skipVi) "" else n.f("vi").str()
     val en = if (skipEn) "" else n.f("en").str()
-    if (l.showVi && vi.isNotEmpty()) add(Block.Text(vi, "strong"))
+    // After a phrase's own meaning, the whole meaning line is the general one: plain, labelled, under it.
+    if (l.showVi && vi.isNotEmpty()) add(if (generalVi) Block.Text(GENERAL_MEANING + vi) else Block.Text(vi, "strong"))
     // The short phrases, one per meaning, sit next to the meanings: they are what ties each meaning to a use.
-    if (l.showExamples) addAll(phraseBlocks(n))
+    if (l.showExamples) addAll(phraseBlocks(n).drop(if (skipFirstPhrase) 1 else 0))
     if (l.showExamples && !skipExamples) n.f("examples").items().forEachIndexed { i, e -> add(exampleBlock(n, e, i)) }
     if (l.showMnemonic && n.f("mnemonic").str().isNotEmpty()) add(Block.Memo(n.f("mnemonic").str()))
     if (l.showEn && en.isNotEmpty()) add(if ((l.showVi && vi.isNotEmpty()) || skipVi) Block.Fold(EN_LABEL, en) else Block.Text(en, "strong"))
@@ -238,14 +274,21 @@ private object Recognize : TemplateDef {
     override val description = "Thấy từ tiếng Anh, nhớ nghĩa."
     override val mode = AnswerMode.FLIP
     override fun applies(note: Note) = note.f("word").str().isNotEmpty() && meaningLine(note).isNotEmpty()
+    // One short phrase under the word gives it a setting without giving its meaning away (no translation on the front).
     override fun front(note: Note, layout: CardLayout) = buildList<Block> {
         add(Block.Title(note.f("word").str()))
         if (layout.showIpa && note.f("ipa").str().isNotEmpty()) add(Block.Ipa(note.f("ipa").str()))
         add(Block.Speak(note.f("word").str()))
+        contextPhrase(note, layout)?.let { add(Block.Example(it.text, findWord(it.text, note.f("word").str()), null, phrase = true)) }
     }
+    // The front (with its phrase) stays above the back: the back opens with what the word means in that phrase, then
+    // the general meaning and the other phrases.
     override fun back(note: Note, layout: CardLayout) = buildList<Block> {
+        val p = contextPhrase(note, layout)
+        val own = if (p != null && layout.showVi) p.vi else ""
         if (layout.showPos && note.f("pos").str().isNotEmpty()) add(Block.Badge(note.f("pos").str()))
-        addAll(detailBlocks(note, layout))
+        if (own.isNotEmpty()) add(Block.Text(own, "strong"))
+        addAll(detailBlocks(note, layout, skipFirstPhrase = p != null, generalVi = own.isNotEmpty()))
     }
     override fun speakFront(note: Note) = note.f("word").str()
 }
@@ -260,7 +303,14 @@ private object Recall : TemplateDef {
         if (layout.showPos && note.f("pos").str().isNotEmpty()) add(Block.Badge(note.f("pos").str()))
         val vi = note.f("vi").str()
         val en = note.f("en").str()
-        if (vi.isNotEmpty()) add(Block.Text(vi, "strong")) else if (en.isNotEmpty()) add(Block.Text(en, "strong"))
+        // A phrase's own meaning points at one word far better than the whole meaning line, which synonyms share: it is
+        // the question, the whole line goes under it. The English phrase itself stays hidden, so the word is still recalled.
+        val own = contextPhrase(note, layout)?.vi ?: ""
+        if (own.isNotEmpty()) {
+            add(Block.Text(own, "strong"))
+            if (vi.isNotEmpty()) add(Block.Text(GENERAL_MEANING + vi, "muted"))
+        } else if (vi.isNotEmpty()) add(Block.Text(vi, "strong"))
+        else if (en.isNotEmpty()) add(Block.Text(en, "strong"))
         if (vi.isNotEmpty() && en.isNotEmpty() && layout.showEn) add(Block.Fold(EN_LABEL, en))
     }
     // The front stays on screen above the back once revealed; its badge is not repeated.

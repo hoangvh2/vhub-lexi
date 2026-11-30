@@ -42,7 +42,7 @@ class PhrasesTest {
     @Test
     fun `other templates and notes without phrases are shown as they are`() {
         assertSame(acc, studyNote(acc, "listen", 1))
-        assertSame(acc, studyNote(acc, "recall", 1))
+        assertSame(acc, studyNote(acc, "recall", 0))
         val plain = note(mapOf("word" to t("accommodate"), "examples" to items("We accommodate guests.")))
         assertSame(plain, studyNote(plain, "cloze", 4))
     }
