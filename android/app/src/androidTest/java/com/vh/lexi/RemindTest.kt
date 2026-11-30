@@ -186,11 +186,13 @@ class RemindDozeTest {
         app.getSystemService(NotificationManager::class.java).cancel(Reminders.NOTIFICATION_ID)
         Reminders.saveState(app, com.vh.lexi.core.RemindState())
         val nowMin = Calendar.getInstance().let { it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE) }
-        assumeTrue("not near midnight", nowMin in 10..1430)
-        // perDay 1: the slot is the middle of [start, end) = nowMin + 2.
-        Reminders.setSettings(app, RemindSettings(on = true, perDay = 1, start = nowMin + 1, end = nowMin + 3))
+        assumeTrue("not near midnight", nowMin in 15..1420)
+        // perDay 1: the slot is the middle of the window (30 minutes at least) = nowMin + 2.
+        Reminders.setSettings(app, RemindSettings(on = true, perDay = 1, start = nowMin - 13, end = nowMin + 17))
         val target = Reminders.scheduledAt(app)
-        assertTrue("alarm 1-2 min ahead", target - System.currentTimeMillis() in 1_000L..130_000L)
+        val ahead = target - System.currentTimeMillis()
+        log("$label alarm ${ahead / 1000}s ahead")
+        assertTrue("alarm 1-2 min ahead (${ahead / 1000}s)", ahead in 1_000L..130_000L)
         Thread.sleep(1500)
         assertTrue("nothing shown before the slot", ours(app).isEmpty())
 
