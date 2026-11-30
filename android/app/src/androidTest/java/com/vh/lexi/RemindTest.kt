@@ -15,8 +15,13 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
-import androidx.work.WorkInfo
-import androidx.work.WorkManager
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import androidx.core.content.ContextCompat
 import com.vh.lexi.core.ForgotKind
 import com.vh.lexi.core.RemindSettings
 import com.vh.lexi.core.forgotOf
@@ -39,9 +44,9 @@ import java.util.regex.Pattern
 
 private const val SHOTS = "/data/local/tmp/lexi-shots"
 
-private fun sh(cmd: String) {
+private fun sh(cmd: String): String {
     val pfd = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(cmd)
-    ParcelFileDescriptor.AutoCloseInputStream(pfd).use { it.readBytes() }
+    return ParcelFileDescriptor.AutoCloseInputStream(pfd).use { String(it.readBytes()) }
 }
 
 private fun screenshot(name: String) {
@@ -114,7 +119,7 @@ class RemindShadeTest {
         val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
         assumeTrue("not right at midnight", nowMin in 40..1400)
         Reminders.setSettings(app, RemindSettings(on = true, perDay = 1, start = nowMin - 20, end = nowMin + 10))
-        // Turning it on queues a check right away (WorkManager), which shows the word marked longest ago.
+        // Turning it on checks right away, which shows the word marked longest ago.
         until("notification posted", 30_000) { ours(app).isNotEmpty() }
         val posted = ours(app).single().notification
         assertEquals("allocate /ˈæl.ə.keɪt/", posted.extras.getCharSequence("android.title").toString())
@@ -122,11 +127,9 @@ class RemindShadeTest {
         assertTrue("meaning in the expanded text", posted.extras.getCharSequence("android.bigText").toString().endsWith("phân bổ"))
         assertEquals(listOf("Đã nhớ", "Chưa nhớ", "Ôn ngay"), posted.actions.map { it.title.toString() })
         assertEquals("level after the first show", 1, Reminders.loadState(app).words["r0"]?.level)
-        // The next check is queued for the next slot.
-        val wm = WorkManager.getInstance(app)
-        until("next check queued", 15_000) {
-            runBlocking { wm.getWorkInfosForUniqueWorkFlow(Reminders.WORK).first() }.let { l -> l.any { it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.BLOCKED } && l.none { it.state == WorkInfo.State.RUNNING } }
-        }
+        // The alarm is set for the next slot (tomorrow's, the window holds one), and it is in the system's list.
+        assertTrue("alarm set for the next slot", Reminders.scheduledAt(app) > System.currentTimeMillis() + 20 * 3_600_000L)
+        assertTrue("alarm in AlarmManager", sh("dumpsys alarm").contains("com.vh.lexi.remind.ALARM"))
 
         // In the shade, as the learner sees it.
         device.openNotification()
@@ -154,6 +157,97 @@ class RemindShadeTest {
         val w = Reminders.loadState(app).words.getValue("r1")
         assertEquals("level after Chưa nhớ", 0, w.level)
         assertTrue("from tomorrow", w.next > System.currentTimeMillis() + 20 * 3_600_000L)
+    }
+}
+
+/**
+ * The reminder comes while the phone sleeps (the bug of the WorkManager version: Doze held the job for hours, the slot
+ * passed its grace time and the word showed only when the app was opened). Doze is forced on, with the screen off and
+ * the phone unplugged; the next slot is a minute or two away; the alarm must post the word on its own. A plain alarm
+ * (not "allowed while idle", the way a deferred job waits) set for the same time is the control: Doze holds it.
+ * First without the exact alarm permission (Android 14+ default: inexact fallback), then with it.
+ */
+class RemindDozeTest {
+    private val app: LexiApp get() = ApplicationProvider.getApplicationContext()
+    private val pkg get() = app.packageName
+
+    private fun log(m: String) = Log.i("LEXI_PERF", "remind-doze: $m")
+
+    @After
+    fun tearDown() {
+        sh("dumpsys deviceidle unforce")
+        sh("dumpsys battery reset")
+        sh("input keyevent KEYCODE_WAKEUP")
+        cleanUp(app)
+    }
+
+    /** Sets a one-slot window whose slot is 1 to 2 minutes ahead, sleeps the phone, waits for the reminder. */
+    private fun roundInDoze(label: String, withControl: Boolean) {
+        app.getSystemService(NotificationManager::class.java).cancel(Reminders.NOTIFICATION_ID)
+        Reminders.saveState(app, com.vh.lexi.core.RemindState())
+        val nowMin = Calendar.getInstance().let { it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE) }
+        assumeTrue("not near midnight", nowMin in 15..1420)
+        // perDay 1: the slot is the middle of the window (30 minutes at least) = nowMin + 2.
+        Reminders.setSettings(app, RemindSettings(on = true, perDay = 1, start = nowMin - 13, end = nowMin + 17))
+        val target = Reminders.scheduledAt(app)
+        val ahead = target - System.currentTimeMillis()
+        log("$label alarm ${ahead / 1000}s ahead")
+        assertTrue("alarm 1-2 min ahead (${ahead / 1000}s)", ahead in 1_000L..130_000L)
+        Thread.sleep(1500)
+        assertTrue("nothing shown before the slot", ours(app).isEmpty())
+
+        // Control: a plain alarm at the same time, delivered only outside Doze.
+        var controlAt = 0L
+        val control = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { controlAt = System.currentTimeMillis() } }
+        val action = "com.vh.lexi.test.CONTROL"
+        if (withControl) {
+            ContextCompat.registerReceiver(app, control, IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED)
+            val pi = PendingIntent.getBroadcast(app, 99, Intent(action).setPackage(pkg), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            app.getSystemService(AlarmManager::class.java).set(AlarmManager.RTC_WAKEUP, target, pi)
+        }
+
+        sh("dumpsys battery unplug")
+        sh("input keyevent KEYCODE_SLEEP")
+        log("$label force-idle: " + sh("dumpsys deviceidle force-idle").trim())
+        log("$label deep state: " + sh("dumpsys deviceidle get deep").trim())
+        until("$label reminder in Doze", 6 * 60_000) { ours(app).isNotEmpty() }
+        val shownAt = System.currentTimeMillis()
+        log("$label deep state at the reminder: " + sh("dumpsys deviceidle get deep").trim() + ", late ${(shownAt - target) / 1000}s")
+        assertEquals("the word", "allocate /ˈæl.ə.keɪt/", ours(app).single().notification.extras.getCharSequence("android.title").toString())
+        // Recorded for the panel: due time and delivery.
+        until("$label last alarm recorded") { Reminders.loadLastAlarm(app)?.target == target }
+        val last = Reminders.loadLastAlarm(app)!!
+        log("$label alarm delivered ${(last.fired - target) / 1000}s after its time")
+        assertEquals("shown word recorded", "allocate", last.shown)
+        // The next alarm is set (tomorrow's slot).
+        assertTrue("next alarm set", Reminders.scheduledAt(app) > System.currentTimeMillis() + 20 * 3_600_000L)
+        if (withControl) {
+            Thread.sleep(20_000)
+            log("$label control alarm while idle: " + (if (controlAt == 0L) "held back" else "delivered ${(controlAt - target) / 1000}s late"))
+            assertEquals("Doze holds a plain alarm (what a deferred job does)", 0L, controlAt)
+            // Out of Doze (awake, plugged in): the held alarm is delivered, so the receiver did work.
+            sh("dumpsys deviceidle unforce")
+            sh("dumpsys battery reset")
+            sh("input keyevent KEYCODE_WAKEUP")
+            until("control after Doze", 180_000) { controlAt != 0L }
+            log("$label control alarm after Doze: ${(controlAt - target) / 1000}s after its time")
+            app.unregisterReceiver(control)
+        }
+        sh("dumpsys deviceidle unforce")
+        sh("input keyevent KEYCODE_WAKEUP")
+    }
+
+    @Test
+    fun theReminderComesWhileThePhoneSleeps() {
+        sh("pm grant $pkg android.permission.POST_NOTIFICATIONS")
+        seedReminderWords(app)
+        UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()).pressHome()
+        log("exact alarms allowed at install: ${Reminders.canExact(app)}")
+        val inexact = !Reminders.canExact(app)
+        if (inexact) roundInDoze("inexact", withControl = true)
+        sh("appops set $pkg SCHEDULE_EXACT_ALARM allow")
+        until("exact allowed") { Reminders.canExact(app) }
+        roundInDoze("exact", withControl = !inexact)
     }
 }
 

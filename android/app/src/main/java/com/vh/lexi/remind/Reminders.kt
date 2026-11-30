@@ -1,21 +1,20 @@
 package com.vh.lexi.remind
 
 import android.Manifest
+import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import androidx.work.CoroutineWorker
-import androidx.work.ExistingWorkPolicy
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
-import androidx.work.WorkerParameters
 import com.vh.lexi.LexiApp
 import com.vh.lexi.R
 import com.vh.lexi.core.ForgotKind
@@ -37,26 +36,34 @@ import com.vh.lexi.core.str
 import com.vh.lexi.ui.MainActivity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import java.util.TimeZone
-import java.util.concurrent.TimeUnit
 
 /**
- * "Từ hay quên" reminders on Android (web: web/src/lib/remind.ts; schedule: core Remind.kt). A one-off WorkManager job
- * waits for the next slot, shows one marked word, and queues the next one; WorkManager keeps it across reboots and
- * Doze may hold it back a little. The schedule lives in this phone's SharedPreferences, never in Firestore; the only
- * synced write is "Đã nhớ", which clears the mark on the note (one note write).
+ * "Từ hay quên" reminders on Android (web: web/src/lib/remind.ts; schedule: core Remind.kt). One AlarmManager alarm at
+ * the next slot ([RemindAlarmReceiver]) shows one marked word and sets the next alarm. The schedule lives in this
+ * phone's SharedPreferences, never in Firestore; the only synced write is "Đã nhớ", which clears the mark on the note.
+ *
+ * Not WorkManager: a job waits for Doze maintenance windows and the app's standby bucket (hours on an idle phone), so
+ * a slot came more than [com.vh.lexi.core.REMIND_GRACE] late, was skipped, and the word only showed when the app was
+ * opened. An alarm "allowed while idle" fires in Doze: exact when "Báo thức và lời nhắc" is allowed, otherwise
+ * inexact (Android may add some minutes). Alarms do not survive a reboot or a force stop; [RemindSystemReceiver] and
+ * every app start set it again.
  */
 object Reminders {
     const val CHANNEL = "forgot-reminders"
     const val NOTIFICATION_ID = 4711
-    const val WORK = "forgot-reminder"
+    /** Alarms fire this long after the slot, so the slot is already due when the check runs. */
+    private const val ALARM_AFTER = 5_000L
     private const val PREFS = "lexi_remind"
 
     const val ACTION_DONE = "com.vh.lexi.remind.DONE"
     const val ACTION_NOT_YET = "com.vh.lexi.remind.NOT_YET"
     const val ACTION_UNDO = "com.vh.lexi.remind.UNDO"
+    const val ACTION_ALARM = "com.vh.lexi.remind.ALARM"
+    const val EXTRA_TARGET = "target"
     const val EXTRA_NOTE = "noteId"
     const val EXTRA_KINDS = "kinds"
     const val EXTRA_AT = "forgotAt"
@@ -68,6 +75,14 @@ object Reminders {
 
     /** Settings shown on screen; changed through [setSettings]. */
     val settings = MutableStateFlow(RemindSettings())
+
+    /**
+     * What the phone did with the last alarm, shown in the panel: when it was due and when Android delivered it. A
+     * long gap means the phone held it back (battery saving), which is what the learner then fixes in the settings.
+     */
+    data class LastAlarm(val target: Long, val fired: Long, val shown: String?)
+
+    val lastAlarm = MutableStateFlow<LastAlarm?>(null)
 
     fun tz(now: Long) = TimeZone.getDefault().getOffset(now) / 60_000
 
@@ -112,16 +127,72 @@ object Reminders {
         )
     }
 
-    /** Queues the next check at the next slot (or now, when [checkNow]); cancels it when reminders are off. */
-    fun schedule(ctx: Context, checkNow: Boolean = false, fromWorker: Boolean = false) {
-        val wm = WorkManager.getInstance(ctx)
+    /** Android 12+ asks for "Báo thức và lời nhắc" before an exact alarm (granted by default up to Android 13). */
+    fun canExact(ctx: Context): Boolean = Build.VERSION.SDK_INT < 31 || ctx.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
+
+    /** Battery set to "Không hạn chế" for Lexi: no OEM or Doze limit on the app at all. */
+    fun batteryUnrestricted(ctx: Context): Boolean = ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName)
+
+    /** The system screen that allows exact alarms for Lexi (Android 12+; before that they need no permission). */
+    fun exactSettings(ctx: Context): Intent =
+        if (Build.VERSION.SDK_INT >= 31) Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        else appSettings(ctx)
+
+    /** Lexi's app info page: "Pin" › "Không hạn chế" (and on some phones "Tự khởi chạy") are there. */
+    fun appSettings(ctx: Context): Intent =
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    private fun alarmIntent(ctx: Context, target: Long): PendingIntent =
+        PendingIntent.getBroadcast(
+            ctx, 10, Intent(ctx, RemindAlarmReceiver::class.java).setAction(ACTION_ALARM).putExtra(EXTRA_TARGET, target),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+    /** When the alarm is set for (0 when none): read by the panel and the tests. */
+    fun scheduledAt(ctx: Context): Long = prefs(ctx).getLong("alarmAt", 0)
+
+    /**
+     * Sets the alarm for the next slot (one alarm: a new one replaces the last), or cancels it when reminders are off.
+     * [checkNow] also shows the current slot's word right away when it has not been shown (turned on inside a slot,
+     * app opened after a missed one).
+     */
+    fun schedule(ctx: Context, checkNow: Boolean = false) {
+        val app = ctx.applicationContext as LexiApp
+        val am = app.getSystemService(AlarmManager::class.java)
         val now = System.currentTimeMillis()
         val next = nextSlot(now, settings.value, tz(now))
-        if (next == null) { wm.cancelUniqueWork(WORK); return }
-        val delay = if (checkNow) 0L else (next - now + 30_000).coerceAtLeast(0)
-        // From the running job itself, REPLACE would cancel it mid-run: queue the next one behind it instead.
-        val policy = if (fromWorker) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE
-        wm.enqueueUniqueWork(WORK, policy, OneTimeWorkRequestBuilder<RemindWorker>().setInitialDelay(delay, TimeUnit.MILLISECONDS).build())
+        if (next == null) {
+            am.cancel(alarmIntent(app, 0))
+            prefs(app).edit().putLong("alarmAt", 0).apply()
+            return
+        }
+        if (checkNow) app.scope.launch { check(app) }
+        val at = next + ALARM_AFTER
+        val pi = alarmIntent(app, at)
+        // Both kinds fire in Doze. The exact one needs the permission; without it Android may move the alarm by a
+        // few minutes, still well inside a slot's grace time.
+        val exact = canExact(app) && try {
+            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+            true
+        } catch (_: SecurityException) {
+            false // the permission was taken back between the two calls
+        }
+        if (!exact) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+        prefs(app).edit().putLong("alarmAt", at).apply()
+    }
+
+    fun loadLastAlarm(ctx: Context): LastAlarm? {
+        val o = prefs(ctx).getString("lastAlarm", null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return null
+        return LastAlarm(o.optLong("target"), o.optLong("fired"), o.optString("shown").ifEmpty { null })
+    }
+
+    /** The alarm went off ([RemindAlarmReceiver]): show the slot's word, note how late Android delivered it, set the next. */
+    suspend fun onAlarm(app: LexiApp, target: Long, fired: Long = System.currentTimeMillis()) {
+        settings.value = loadSettings(app)
+        val n = try { check(app, fired) } finally { schedule(app) }
+        val last = LastAlarm(target, fired, n?.fields?.get("word").str().ifEmpty { null })
+        prefs(app).edit().putString("lastAlarm", JSONObject().put("target", last.target).put("fired", last.fired).put("shown", last.shown ?: "").toString()).apply()
+        lastAlarm.value = last
     }
 
     /** Shows the current slot's word if that slot has not been handled yet; returns the note shown. */
@@ -236,18 +307,13 @@ object Reminders {
         }
     }
 
-    /** At app start: the settings into memory and the next check queued (WorkManager also keeps it across reboots). */
+    /**
+     * At app start (also after a reboot, an update or a clock change: [RemindSystemReceiver] starts the app): the
+     * settings into memory, the alarm set again, and a slot that is still due shown.
+     */
     fun start(app: LexiApp) {
         settings.value = loadSettings(app)
+        lastAlarm.value = loadLastAlarm(app)
         if (settings.value.on) schedule(app, checkNow = true)
-    }
-}
-
-class RemindWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
-    override suspend fun doWork(): Result {
-        val app = applicationContext as LexiApp
-        Reminders.check(app)
-        Reminders.schedule(app, fromWorker = true)
-        return Result.success()
     }
 }

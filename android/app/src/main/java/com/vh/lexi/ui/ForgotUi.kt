@@ -97,6 +97,11 @@ import androidx.core.content.ContextCompat
 import com.vh.lexi.core.REMIND_MAX_PER_DAY
 import com.vh.lexi.core.nextSlot
 import com.vh.lexi.remind.Reminders
+import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.vh.lexi.core.REMIND_GRACE
 import java.util.Calendar
 
 private val ForgotKind.short get() = if (this == ForgotKind.MEANING) "Nghĩa" else "Phát âm"
@@ -375,8 +380,60 @@ private fun RemindPanel(app: LexiApp) {
                 val n = Reminders.sendTest(app)
                 toast(if (n != null) "Đã gửi thông báo thử: ${n.fields["word"].str()}" else if (!Reminders.canNotify(app)) blocked else "Chưa có từ nào để nhắc.")
             }, modifier = Modifier.testTag("remind-test")) { Text("Gửi thử") }
+            RemindHealth(app)
         }
-        Text("Lịch nhắc lưu riêng trên máy này. Khi máy tiết kiệm pin, Android có thể nhắc trễ vài phút.", fontSize = 12.sp, color = c.muted)
+        Text("Lịch nhắc lưu riêng trên máy này.", fontSize = 12.sp, color = c.muted)
+    }
+}
+
+private fun lateLabel(ms: Long): String {
+    val m = ms / 60_000
+    return if (m < 60) "$m phút" else if (m % 60 == 0L) "${m / 60} giờ" else "${m / 60} giờ ${m % 60} phút"
+}
+
+/**
+ * Whether Android lets the reminders come on time: the last alarm (due vs. delivered) and the two settings that hold
+ * alarms back, each with a button to its system screen. Read again when the learner comes back from those screens.
+ */
+@Composable
+private fun RemindHealth(app: LexiApp) {
+    val c = Lexi.colors
+    val ctx = LocalContext.current
+    var exact by remember { mutableStateOf(Reminders.canExact(app)) }
+    var battery by remember { mutableStateOf(Reminders.batteryUnrestricted(app)) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        val obs = LifecycleEventObserver { _, e ->
+            if (e == Lifecycle.Event.ON_RESUME) {
+                exact = Reminders.canExact(app)
+                battery = Reminders.batteryUnrestricted(app)
+                Reminders.lastAlarm.value = Reminders.loadLastAlarm(app)
+            }
+        }
+        lifecycle.addObserver(obs)
+        onDispose { lifecycle.removeObserver(obs) }
+    }
+    val last by Reminders.lastAlarm.collectAsState()
+    last?.let { a ->
+        val late = (a.fired - a.target).coerceAtLeast(0)
+        val (text, bad) = when {
+            late >= REMIND_GRACE -> "Lần nhắc ${whenLabel(a.target)}: máy giữ lại ${lateLabel(late)}, quá trễ nên bỏ qua." to true
+            late >= 15 * 60_000 -> "Lần nhắc ${whenLabel(a.target)}: đến trễ ${lateLabel(late)}." to true
+            else -> "Lần nhắc ${whenLabel(a.target)}: đúng giờ" + (a.shown?.let { " ($it)." } ?: ".") to false
+        }
+        Text(text, fontSize = 12.sp, color = if (bad) c.roseDeep else c.muted, modifier = Modifier.testTag("remind-last"))
+    }
+    if (!exact && Build.VERSION.SDK_INT >= 31) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("remind-exact")) {
+            Text("Chưa bật “Báo thức và lời nhắc”: Android có thể nhắc trễ vài phút.", fontSize = 12.sp, color = c.ink, modifier = Modifier.weight(1f))
+            TextButton(onClick = { ctx.startActivity(Reminders.exactSettings(ctx)) }) { Text("Bật") }
+        }
+    }
+    if (!battery) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("remind-battery")) {
+            Text("Pin đang tối ưu cho Lexi: máy có thể giữ lời nhắc lại. Chọn Pin › Không hạn chế.", fontSize = 12.sp, color = c.ink, modifier = Modifier.weight(1f))
+            TextButton(onClick = { ctx.startActivity(Reminders.appSettings(ctx)) }) { Text("Mở") }
+        }
     }
 }
 
