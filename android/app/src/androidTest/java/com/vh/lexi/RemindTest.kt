@@ -225,8 +225,12 @@ class RemindDozeTest {
             Thread.sleep(20_000)
             log("$label control alarm while idle: " + (if (controlAt == 0L) "held back" else "delivered ${(controlAt - target) / 1000}s late"))
             assertEquals("Doze holds a plain alarm (what a deferred job does)", 0L, controlAt)
+            // Out of Doze (awake, plugged in): the held alarm is delivered, so the receiver did work.
             sh("dumpsys deviceidle unforce")
-            until("control after Doze", 60_000) { controlAt != 0L }
+            sh("dumpsys battery reset")
+            sh("input keyevent KEYCODE_WAKEUP")
+            until("control after Doze", 180_000) { controlAt != 0L }
+            log("$label control alarm after Doze: ${(controlAt - target) / 1000}s after its time")
             app.unregisterReceiver(control)
         }
         sh("dumpsys deviceidle unforce")
