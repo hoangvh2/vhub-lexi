@@ -235,6 +235,9 @@ class RemindDozeTest {
         }
         sh("dumpsys deviceidle unforce")
         sh("input keyevent KEYCODE_WAKEUP")
+        // Off between rounds: allowing exact alarms next sends a broadcast that sets the alarm again and checks the
+        // current slot, which with this round's window would show this round's word again during the next round.
+        Reminders.setSettings(app, RemindSettings())
     }
 
     @Test
@@ -247,6 +250,7 @@ class RemindDozeTest {
         if (inexact) roundInDoze("inexact", withControl = true)
         sh("appops set $pkg SCHEDULE_EXACT_ALARM allow")
         until("exact allowed") { Reminders.canExact(app) }
+        Thread.sleep(3_000) // the permission broadcast (RemindSystemReceiver) handled before the next round
         roundInDoze("exact", withControl = !inexact)
     }
 }

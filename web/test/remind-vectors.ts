@@ -19,6 +19,7 @@ const settingsIn: Array<Partial<RemindSettings> | null> = [
   { on: true },
   { on: true, perDay: 0, start: -5, end: 2000 },
   { on: true, perDay: 9, start: 600, end: 610 },
+  { on: true, perDay: 25, start: 480, end: 1290 },
   { on: true, perDay: 2.6, start: 1380, end: 1440 },
   { on: "yes" as unknown as boolean, perDay: Number.NaN },
 ];
@@ -60,7 +61,7 @@ export function remindVectors() {
   return {
     t0: T0,
     cleanSettings: settingsIn.map((s) => ({ in: s, out: cleanSettings(s) })),
-    slotMinutes: [ON, { ...ON, perDay: 1 }, { ...ON, perDay: 6 }, { on: true, perDay: 4, start: 0, end: 1440 }, { on: true, perDay: 5, start: 1000, end: 1037 }].map((s) => ({ in: s, out: slotMinutes(s) })),
+    slotMinutes: [ON, { ...ON, perDay: 1 }, { ...ON, perDay: 6 }, { ...ON, perDay: 20 }, { on: true, perDay: 4, start: 0, end: 1440 }, { on: true, perDay: 5, start: 1000, end: 1037 }].map((s) => ({ in: s, out: slotMinutes(s) })),
     nextSlot: tzs.flatMap((tz) => times.map((now) => ({ tz, now, out: nextSlot(now, ON, tz), off: nextSlot(now, { ...ON, on: false }, tz) }))),
     dueSlot: tzs.flatMap((tz) => times.flatMap((now) => [0, now - H].map((lastSlot) => ({ tz, now, lastSlot, out: dueSlot(now, ON, tz, lastSlot) })))),
     pickWord: [
@@ -82,6 +83,7 @@ export function remindVectors() {
       { tz: 420, days: 40, notYet: [] as string[], ...simulate(notes, ON, 420, 40, new Set()) },
       { tz: 0, days: 20, notYet: ["n05"], ...simulate(notes, { ...ON, perDay: 6, start: 360, end: 1380 }, 0, 20, new Set(["n05"])) },
       { tz: -300, days: 10, notYet: ["n03", "n10"], ...simulate(notes, { ...ON, perDay: 1 }, -300, 10, new Set(["n03", "n10"])) },
-    ].map((r, i) => ({ ...r, settings: i === 0 ? ON : i === 1 ? { ...ON, perDay: 6, start: 360, end: 1380 } : { ...ON, perDay: 1 } })),
+      { tz: 420, days: 6, notYet: ["n02"], ...simulate(notes, { ...ON, perDay: 20 }, 420, 6, new Set(["n02"])) },
+    ].map((r, i) => ({ ...r, settings: i === 0 ? ON : i === 1 ? { ...ON, perDay: 6, start: 360, end: 1380 } : i === 2 ? { ...ON, perDay: 1 } : { ...ON, perDay: 20 } })),
   };
 }
