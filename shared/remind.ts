@@ -27,7 +27,7 @@ export interface RemindSettings {
 }
 
 export const REMIND_DEFAULT: RemindSettings = { on: false, perDay: 3, start: 8 * 60, end: 21 * 60 + 30 };
-export const REMIND_MAX_PER_DAY = 6;
+export const REMIND_MAX_PER_DAY = 20;
 /** A slot missed by more than this (phone off, browser closed) is skipped rather than shown late. */
 export const REMIND_GRACE = 2 * 3600_000;
 /** Clean shows after which the notification asks "Đã nhớ?". */

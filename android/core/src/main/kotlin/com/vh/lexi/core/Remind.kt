@@ -10,7 +10,7 @@ import kotlin.math.floor
 data class RemindSettings(val on: Boolean = false, val perDay: Int = 3, val start: Int = 8 * 60, val end: Int = 21 * 60 + 30)
 
 val REMIND_DEFAULT = RemindSettings()
-const val REMIND_MAX_PER_DAY = 6
+const val REMIND_MAX_PER_DAY = 20
 const val REMIND_GRACE = 2 * 3_600_000L
 const val REMIND_SUGGEST = 5
 const val REMIND_MAX_LEVEL = 4
